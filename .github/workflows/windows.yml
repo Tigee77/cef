@@ -51,12 +51,23 @@ jobs:
             throw 'CEF archive checksum mismatch'
           }
 
-      - name: Extract CEF archive
-        timeout-minutes: 15
+      - name: Decompress CEF archive
+        timeout-minutes: 10
         shell: pwsh
         run: |
+          $sevenZip = 'C:\Program Files\7-Zip\7z.exe'
+          if (-not (Test-Path $sevenZip)) { throw '7-Zip is missing from the runner' }
           $archive = Join-Path $env:RUNNER_TEMP 'cef.tar.bz2'
-          tar.exe -xvf $archive -C $env:RUNNER_TEMP
+          & $sevenZip x -y "-o$env:RUNNER_TEMP" $archive
+          if ($LASTEXITCODE -ne 0) { throw 'CEF decompression failed' }
+
+      - name: Extract CEF archive
+        timeout-minutes: 10
+        shell: pwsh
+        run: |
+          $sevenZip = 'C:\Program Files\7-Zip\7z.exe'
+          $archive = Join-Path $env:RUNNER_TEMP 'cef.tar'
+          & $sevenZip x -y "-o$env:RUNNER_TEMP" $archive
           if ($LASTEXITCODE -ne 0) { throw 'CEF extraction failed' }
 
       - name: Configure
