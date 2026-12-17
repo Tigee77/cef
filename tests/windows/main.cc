@@ -492,6 +492,7 @@ class BrowserApp : public CefApp, public CefBrowserProcessHandler {
     command_line->AppendSwitch("enable-webgl");
     command_line->AppendSwitch("ignore-gpu-blocklist");
     command_line->AppendSwitchWithValue("autoplay-policy", "no-user-gesture-required");
+    command_line->AppendSwitch("no-proxy-server");
   }
   void OnContextInitialized() override {
     handler_ = new BrowserHandler();
