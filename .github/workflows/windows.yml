@@ -70,7 +70,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'CEF extraction failed' }
 
       - name: Configure
-        run: cmake -S tests\cefsimple\windows -B build-windows -G "Visual Studio 17 2022" -A x64 "-DCEF_ROOT=$env:CEF_ROOT" -DUSE_SANDBOX=ON -DUSE_ATL=OFF
+        run: cmake -S tests\cefsimple\windows -B build-windows -G "Visual Studio 17 2022" -A x64 "-DCEF_ROOT=$($env:CEF_ROOT -replace '\\', '/')" -DUSE_SANDBOX=ON -DUSE_ATL=OFF
 
       - name: Build
         run: cmake --build build-windows --config Release --target thingy2 --parallel 2
