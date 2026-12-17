@@ -32,6 +32,24 @@ Numerous individuals and organizations contribute time and resources to support 
 
 Users new to CEF development should start by reading the [Tutorial](https://chromiumembedded.github.io/cef/tutorial) for an overview of CEF usage and then proceed to the [General Usage](https://chromiumembedded.github.io/cef/general_usage) page for a more in-depth discussion of architectural and usage issues. Complete API documentation is available [here](https://cef-builds.spotifycdn.com/docs/stable.html). CEF support and related discussion is available on the [CEF Forum](http://www.magpcss.org/ceforum/).
 
+## Customized Windows app
+
+The Windows port of the customized cefsimple app is in
+`tests/cefsimple/windows`. The **Build Windows app** GitHub Actions workflow
+downloads the matching Windows x64 CEF distribution, builds the application,
+and uploads `Thingy2-Windows-x64`. Download and extract the entire artifact
+before running `thingy2.exe`; the executable requires the accompanying DLLs and
+resources. Offline downloading additionally requires Python 3 and the Windows
+Python launcher (`py.exe`) installed on the user's computer.
+
+Press Ctrl+Q, then P within three seconds to configure Ctrl+letter shortcuts.
+Ctrl+Alt+Shift+letter saves the current page as a shortcut; Ctrl+Alt+B bookmarks
+it, Ctrl+Alt+1 through 9 open bookmarks, and Ctrl+Alt+S downloads an offline
+copy. Ctrl+Alt+R reloads the saved lists and page; Ctrl+Alt+[ and Ctrl+Alt+]
+navigate back and forward. Data is saved in `Thingy2_Data` in the user's home
+directory. The offline downloader has the same size, origin and login
+limitations described in `README.txt`.
+
 # Binary Distributions
 
 Binary distributions, which include all files necessary to build a CEF-based application, are available on the [Downloads](https://cef-builds.spotifycdn.com/index.html) page. Binary distributions are stand-alone and do not require the download of CEF or Chromium source code. Symbol files for debugging binary distributions of libcef can also be downloaded from the above links.
