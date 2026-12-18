@@ -483,17 +483,16 @@ class BrowserHandler : public CefClient,
 
 class BrowserApp : public CefApp, public CefBrowserProcessHandler {
  public:
-  CefRefPtr<CefBrowserProcessHandler> GetBrowserProcessHandler() override { return this; }
-  CefRefPtr<CefClient> GetDefaultClient() override { return handler_; }
   void OnBeforeCommandLineProcessing(
       const CefString& process_type,
       CefRefPtr<CefCommandLine> command_line) override {
-    command_line->AppendSwitchWithValue("disable-blink-features", "AutomationControlled");
-    command_line->AppendSwitch("enable-webgl");
-    command_line->AppendSwitch("ignore-gpu-blocklist");
-    command_line->AppendSwitchWithValue("autoplay-policy", "no-user-gesture-required");
-    command_line->AppendSwitch("no-proxy-server");
+    if (process_type.empty()) {
+      command_line->AppendSwitch("no-proxy-server");
+    }
   }
+
+  CefRefPtr<CefBrowserProcessHandler> GetBrowserProcessHandler() override { return this; }
+  CefRefPtr<CefClient> GetDefaultClient() override { return handler_; }
   void OnContextInitialized() override {
     handler_ = new BrowserHandler();
     CefWindowInfo window;
