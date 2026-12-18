@@ -14,13 +14,15 @@ set(CEF_TARGET thingy2)
 SET_CEF_TARGET_OUT_DIR()
 ADD_LOGICAL_TARGET("libcef_lib" "${CEF_LIB_DEBUG}" "${CEF_LIB_RELEASE}")
 
+set(WINDOWS_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../cefsimple/windows")
+
 if(USE_SANDBOX)
-  add_library(${CEF_TARGET} SHARED main.cc settings.rc)
+  add_library(${CEF_TARGET} SHARED "${WINDOWS_APP_DIR}/main.cc" "${WINDOWS_APP_DIR}/settings.rc")
   SET_LIBRARY_TARGET_PROPERTIES(${CEF_TARGET})
   COPY_SINGLE_FILE(${CEF_TARGET} "${CEF_BINARY_DIR}/bootstrap.exe"
                    "${CEF_TARGET_OUT_DIR}/${CEF_TARGET}.exe")
 else()
-  add_executable(${CEF_TARGET} WIN32 main.cc settings.rc)
+  add_executable(${CEF_TARGET} WIN32 "${WINDOWS_APP_DIR}/main.cc" "${WINDOWS_APP_DIR}/settings.rc")
   SET_EXECUTABLE_TARGET_PROPERTIES(${CEF_TARGET})
 endif()
 

@@ -5,12 +5,14 @@ on:
   push:
     paths:
       - '.github/workflows/windows.yml'
+      - 'cefsimple/windows/**'
       - 'tests/cefsimple/windows/**'
       - 'tests/cefsimple/mac/offline_downloader.py'
       - 'tests/cefsimple/mac/test_offline_downloader.py'
   pull_request:
     paths:
       - '.github/workflows/windows.yml'
+      - 'cefsimple/windows/**'
       - 'tests/cefsimple/windows/**'
       - 'tests/cefsimple/mac/offline_downloader.py'
       - 'tests/cefsimple/mac/test_offline_downloader.py'
